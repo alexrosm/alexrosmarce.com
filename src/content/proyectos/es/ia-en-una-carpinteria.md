@@ -1,6 +1,6 @@
 ---
 key: ia-taller
-title: Inteligencia artificial en una carpintería pequeña
+title: Inteligencia artificial en una carpintería
 text: "Lo que probamos con IA en el taller: qué funciona, qué no y qué hemos aprendido."
 state: en-marcha
 ---

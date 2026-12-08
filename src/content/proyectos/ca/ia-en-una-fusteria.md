@@ -1,6 +1,6 @@
 ---
 key: ia-taller
-title: Intel·ligència artificial en una fusteria petita
+title: Intel·ligència artificial en una fusteria
 text: "El que provem amb IA al taller: què funciona, què no i què hem après."
 state: en-marcha
 ---
