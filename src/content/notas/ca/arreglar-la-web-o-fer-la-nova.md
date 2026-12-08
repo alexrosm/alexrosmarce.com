@@ -7,7 +7,7 @@ kind: decision
 topic: ia
 project: ia-taller
 idea: Abans d'arreglar una cosa vella, val la pena preguntar-se què costaria fer-la de nou.
-draft: true
+draft: false
 ---
 
 La web del taller, rosbcn.com, estava feta amb WordPress i feia anys que funcionava. Fins que va tocar posar-la al dia.

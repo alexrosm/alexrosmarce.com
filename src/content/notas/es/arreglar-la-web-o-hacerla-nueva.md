@@ -7,7 +7,7 @@ kind: decision
 topic: ia
 project: ia-taller
 idea: Antes de arreglar algo viejo, vale la pena preguntarse qué costaría hacerlo de nuevo.
-draft: true
+draft: false
 ---
 
 La web del taller, rosbcn.com, estaba hecha con WordPress y llevaba años funcionando. Hasta que tocó ponerla al día.
