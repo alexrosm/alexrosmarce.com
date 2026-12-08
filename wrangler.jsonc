@@ -1,0 +1,9 @@
+{
+  // Despliegue en Cloudflare como web estática: se sirve la carpeta dist/ tal cual.
+  "name": "alexrosmarce-com",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

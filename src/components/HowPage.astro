@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, howPath, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+---
+
+<Base lang={lang} title={t.howTitle} description={t.howText} altPath={howPath(other)}>
+  <div class="page">
+    <article class="article">
+      <h1>{t.howTitle}</h1>
+      <div class="prose">
+        <p>{t.howText}</p>
+      </div>
+    </article>
+  </div>
+</Base>

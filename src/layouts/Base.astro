@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/caveat/500.css';
 import '../styles/global.css';
-import { site, ui, homePath, type Lang } from '../lib/site';
+import { site, ui, homePath, howPath, type Lang } from '../lib/site';
 import { getVisibleProjects } from '../lib/content';
 
 interface Props {
@@ -65,6 +65,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
       <footer class="bottom">
         <span>{site.domain}</span>
         <span>{t.opinions}</span>
+        <a href={howPath(lang)}>{t.howTitle}</a>
         {site.email && <a href={`mailto:${site.email}`}>{t.contact}</a>}
       </footer>
     </div>

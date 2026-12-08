@@ -33,6 +33,9 @@ export const ui = {
     noNotes: 'Todavía no hay notas publicadas en este proyecto.',
     whoText: 'Àlex Ros. Fabrico con madera en Begues, cerca de Barcelona.',
     opinions: 'Opiniones personales',
+    howTitle: 'Cómo se hace este cuaderno',
+    howText:
+      'Las ideas, las decisiones y lo que cuento son míos y del taller. Uso inteligencia artificial para ordenar los textos, traducirlos al catalán y construir esta web. Nada se publica sin que yo lo lea y lo apruebe.',
     contact: 'Escríbeme',
     back: 'Volver a la portada',
     notFound: 'Esta hoja no existe',
@@ -69,6 +72,9 @@ export const ui = {
     noNotes: 'Encara no hi ha notes publicades en aquest projecte.',
     whoText: 'Àlex Ros. Fabrico amb fusta a Begues, a prop de Barcelona.',
     opinions: 'Opinions personals',
+    howTitle: 'Com es fa aquest quadern',
+    howText:
+      'Les idees, les decisions i el que explico són meves i del taller. Faig servir intel·ligència artificial per ordenar els textos, traduir-los al català i construir aquest web. No es publica res sense que jo ho llegeixi i ho aprovi.',
     contact: 'Escriu-me',
     back: 'Tornar a la portada',
     notFound: 'Aquest full no existeix',
@@ -89,3 +95,4 @@ export const notePath = (lang: Lang, slug: string) =>
   lang === 'es' ? `/notas/${slug}/` : `/ca/notes/${slug}/`;
 export const projectPath = (lang: Lang, slug: string) =>
   lang === 'es' ? `/proyectos/${slug}/` : `/ca/projectes/${slug}/`;
+export const howPath = (lang: Lang) => (lang === 'es' ? '/como-se-hace/' : '/ca/com-es-fa/');
