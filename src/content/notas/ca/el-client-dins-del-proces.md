@@ -35,6 +35,10 @@ La tercera, amb tres peces.
 
 Tot surt d'un únic moment i d'una única persona: qui prepara la comanda. No hi ha un segon pas que algú pugui oblidar. La resta ho fa el sistema.
 
+## On pot fallar
+
+La foto depèn que es faci. Si una comanda surt sense, el correu arriba igualment, però sense el que el client esperava veure. Encara hem de decidir què passa llavors: que la comanda no es pugui donar per preparada sense foto, o que el correu surti bé encara que falti.
+
 ## Què ve ara
 
 Ja funciona així. Queda per veure com aguanta quan hi hagi moltes més comandes, i ho aniré explicant.

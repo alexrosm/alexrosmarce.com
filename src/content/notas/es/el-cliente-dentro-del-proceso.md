@@ -35,6 +35,10 @@ La tercera, con tres piezas.
 
 Todo sale de un único momento y de una única persona: quien prepara el pedido. No hay un segundo paso que alguien pueda olvidar. El resto lo hace el sistema.
 
+## Dónde puede fallar
+
+La foto depende de que se haga. Si un pedido sale sin ella, el correo llega igual, pero sin lo que el cliente esperaba ver. Todavía tenemos que decidir qué pasa entonces: que el pedido no pueda darse por preparado sin foto, o que el correo salga bien aunque falte.
+
 ## Qué viene ahora
 
 Ya funciona así. Queda por ver cómo aguanta cuando haya muchos más pedidos, y lo iré contando.
