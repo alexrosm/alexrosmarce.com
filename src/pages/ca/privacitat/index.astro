@@ -1,0 +1,7 @@
+---
+import PrivacyPage from '../../../components/PrivacyPage.astro';
+import { site } from '../../../lib/site';
+if (!site.repliesOn) return Astro.redirect('/ca/');
+---
+
+<PrivacyPage lang="ca" />

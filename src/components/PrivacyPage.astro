@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, ui, privacyPath, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+---
+
+<Base lang={lang} title={t.privacyTitle} altPath={privacyPath(other)}>
+  <header class="page-head wrap">
+    <p class="meta"><span>{t.aboutNotebook}</span></p>
+    <h1>{t.privacyTitle}</h1>
+  </header>
+  <div class="band">
+    <div class="split wrap">
+      <div class="label"></div>
+      <article class="article">
+        <div class="prose">
+          {
+            lang === 'es' ? (
+              <>
+                <p>Esta web no usa cookies ni herramientas de seguimiento. Los únicos datos personales que recoge son los que tú escribes en el formulario de respuesta de las notas.</p>
+                <h2>Quién es el responsable</h2>
+                <p>{site.author}, autor de este cuaderno.</p>
+                <h2>Qué datos se guardan y para qué</h2>
+                <p>Tu nombre, tu respuesta y, si los escribes, a qué te dedicas y una forma de contactarte. Se usan solo para leer tu respuesta, contestarte si hace falta e incorporarla a la nota si aporta algo. Tu nombre solo aparece publicado si marcas la casilla que lo permite.</p>
+                <p>No se guarda tu dirección IP. Para limitar el envío masivo se conserva durante una hora una huella anónima que no permite identificarte.</p>
+                <h2>Con quién se comparten</h2>
+                <p>Con nadie. Los datos se almacenan en Cloudflare, el servicio que aloja esta web.</p>
+                <h2>Cuánto tiempo se conservan</h2>
+                <p>Hasta que la respuesta se ha leído y, si procede, incorporado a la nota. Después se borra.</p>
+                <h2>Tus derechos</h2>
+                <p>Puedes pedir que se corrija o se borre lo que has enviado, o que se retire tu nombre de una nota, escribiendo otra vez por el mismo formulario.</p>
+              </>
+            ) : (
+              <>
+                <p>Aquesta web no fa servir galetes ni eines de seguiment. Les úniques dades personals que recull són les que tu escrius al formulari de resposta de les notes.</p>
+                <h2>Qui n'és el responsable</h2>
+                <p>{site.author}, autor d'aquest quadern.</p>
+                <h2>Quines dades es desen i per a què</h2>
+                <p>El teu nom, la teva resposta i, si els escrius, a què et dediques i una manera de contactar-te. Es fan servir només per llegir la teva resposta, contestar-te si cal i incorporar-la a la nota si aporta alguna cosa. El teu nom només surt publicat si marques la casella que ho permet.</p>
+                <p>No es desa la teva adreça IP. Per limitar l'enviament massiu es conserva durant una hora una empremta anònima que no permet identificar-te.</p>
+                <h2>Amb qui es comparteixen</h2>
+                <p>Amb ningú. Les dades s'emmagatzemen a Cloudflare, el servei que allotja aquesta web.</p>
+                <h2>Quant de temps es conserven</h2>
+                <p>Fins que la resposta s'ha llegit i, si escau, incorporat a la nota. Després s'esborra.</p>
+                <h2>Els teus drets</h2>
+                <p>Pots demanar que es corregeixi o s'esborri el que has enviat, o que es retiri el teu nom d'una nota, escrivint una altra vegada pel mateix formulari.</p>
+              </>
+            )
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</Base>

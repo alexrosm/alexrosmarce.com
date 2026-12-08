@@ -3,6 +3,9 @@ export const site = {
   author: 'Àlex Ros',
   domain: 'alexrosmarce.com',
   place: 'Begues, Barcelona',
+  // true enseña el formulario de respuestas al final de cada nota.
+  // Debe ir a la par con RESPUESTAS_ON en wrangler.jsonc.
+  repliesOn: false,
 };
 
 export type Lang = 'es' | 'ca';
@@ -33,6 +36,25 @@ export const ui = {
     rosText: 'Carpintería en Begues',
     circulariText: 'Mobiliario infantil circular',
     opinions: 'Opiniones personales',
+    answers: 'Lo que me han contestado',
+    onLinkedin: 'Comentar en LinkedIn',
+    privacyTitle: 'Privacidad',
+    reply: {
+      title: '¿Lo ves distinto?',
+      intro: 'Tu respuesta me llega a mí y no se publica sola. Si aporta, la añado a la nota.',
+      name: 'Nombre',
+      role: 'A qué te dedicas (opcional)',
+      message: 'Tu respuesta',
+      contact: 'Cómo contactarte, por si quiero preguntarte algo (opcional)',
+      cite: 'Puedes citarme con mi nombre si añades mi respuesta a la nota.',
+      consentBefore: 'He leído la',
+      consentLink: 'nota de privacidad',
+      consentAfter: ' y acepto que se guarde mi respuesta.',
+      send: 'Enviar respuesta',
+      ok: 'Recibida. Gracias por tomarte el tiempo.',
+      error: 'No se ha podido enviar. Inténtalo de nuevo en un momento.',
+      limit: 'Has enviado varias respuestas seguidas. Prueba de nuevo dentro de una hora.',
+    },
     howTitle: 'Cómo se hace este cuaderno',
     howText:
       'Las ideas, las decisiones y lo que cuento son míos y del taller. Uso inteligencia artificial para ordenar los textos, traducirlos al catalán y construir esta web. Nada se publica sin que yo lo lea y lo apruebe.',
@@ -75,6 +97,25 @@ export const ui = {
     rosText: 'Fusteria a Begues',
     circulariText: 'Mobiliari infantil circular',
     opinions: 'Opinions personals',
+    answers: 'El que m’han contestat',
+    onLinkedin: 'Comentar a LinkedIn',
+    privacyTitle: 'Privacitat',
+    reply: {
+      title: 'Ho veus diferent?',
+      intro: 'La teva resposta m’arriba a mi i no es publica sola. Si aporta, l’afegeixo a la nota.',
+      name: 'Nom',
+      role: 'A què et dediques (opcional)',
+      message: 'La teva resposta',
+      contact: 'Com contactar-te, per si et vull preguntar alguna cosa (opcional)',
+      cite: 'Em pots citar amb el meu nom si afegeixes la meva resposta a la nota.',
+      consentBefore: 'He llegit la',
+      consentLink: 'nota de privacitat',
+      consentAfter: ' i accepto que es desi la meva resposta.',
+      send: 'Enviar resposta',
+      ok: 'Rebuda. Gràcies per dedicar-hi el temps.',
+      error: 'No s’ha pogut enviar. Torna-ho a provar d’aquí a un moment.',
+      limit: 'Has enviat diverses respostes seguides. Torna-ho a provar d’aquí a una hora.',
+    },
     howTitle: 'Com es fa aquest quadern',
     howText:
       'Les idees, les decisions i el que explico són meves i del taller. Faig servir intel·ligència artificial per ordenar els textos, traduir-los al castellà i construir aquesta web. No es publica res sense que jo ho llegeixi i ho aprovi.',
@@ -101,3 +142,4 @@ export const notePath = (lang: Lang, slug: string) =>
 export const projectPath = (lang: Lang, slug: string) =>
   lang === 'es' ? `/proyectos/${slug}/` : `/ca/projectes/${slug}/`;
 export const howPath = (lang: Lang) => (lang === 'es' ? '/como-se-hace/' : '/ca/com-es-fa/');
+export const privacyPath = (lang: Lang) => (lang === 'es' ? '/privacidad/' : '/ca/privacitat/');

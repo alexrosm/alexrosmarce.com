@@ -1,0 +1,8 @@
+---
+import PrivacyPage from '../../components/PrivacyPage.astro';
+import { site } from '../../lib/site';
+// La página solo existe cuando el formulario está abierto.
+if (!site.repliesOn) return Astro.redirect('/');
+---
+
+<PrivacyPage lang="es" />

@@ -97,6 +97,35 @@ a:hover { color: var(--muted); }
 .idea { margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--ink); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; }
 .idea span { display: block; margin-bottom: 14px; font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--muted); }
 
+/* Respuestas de lectores */
+.answers { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--ink); }
+.answers h2, .reply h2 { margin: 0 0 20px; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+.answers blockquote { margin: 0 0 28px; font-family: var(--serif); font-size: 21px; line-height: 1.55; }
+.answers blockquote p { margin: 0 0 8px; }
+.answers blockquote footer { font-family: var(--sans); font-size: 15px; color: var(--muted); }
+.on-linkedin { margin: 40px 0 0; font-size: 17px; font-weight: 600; }
+
+/* Formulario de respuesta */
+.reply { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--ink); }
+.reply-intro { margin: -8px 0 28px; max-width: 520px; color: var(--muted); }
+.reply-form { display: flex; flex-direction: column; gap: 20px; }
+.reply-form label { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.reply-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.reply-row label { flex: 1 1 240px; }
+.reply-form input[type='text'], .reply-form textarea {
+  width: 100%; padding: 13px 14px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper);
+  color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.4;
+}
+.reply-form textarea { resize: vertical; font-family: var(--serif); font-size: 19px; }
+.reply-form .reply-check { flex-direction: row; align-items: flex-start; gap: 12px; line-height: 1.45; }
+.reply-check input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--ink); }
+.reply-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.reply-send { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.reply-form button { padding: 14px 26px; border: 0; border-radius: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 17px; font-weight: 600; cursor: pointer; }
+.reply-form button:hover { background: #333; }
+.reply-form button:disabled { opacity: 0.5; cursor: default; }
+.reply-status { margin: 0; font-size: 15px; }
+
 /* Pie */
 .bottom { border-top: 1px solid var(--rule); }
 .bottom .wrap { display: flex; flex-wrap: wrap; gap: 32px 64px; padding-top: 56px; padding-bottom: 48px; font-size: 15px; line-height: 1.6; }

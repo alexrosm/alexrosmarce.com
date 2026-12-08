@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { ui, notePath, projectPath, homePath, type Lang } from '../lib/site';
+import ReplyForm from './ReplyForm.astro';
+import { site, ui, notePath, projectPath, homePath, type Lang } from '../lib/site';
 import { getNotes, getProjects, slugOf, type Note } from '../lib/content';
 
 interface Props {
@@ -82,6 +83,21 @@ const related = [
             </p>
           )
         }
+        {
+          note.data.respuestas.length > 0 && (
+            <section class="answers">
+              <h2>{t.answers}</h2>
+              {note.data.respuestas.map((r) => (
+                <blockquote>
+                  <p>{r.texto}</p>
+                  <footer>{r.nombre}{r.oficio && `, ${r.oficio}`}</footer>
+                </blockquote>
+              ))}
+            </section>
+          )
+        }
+        {note.data.linkedin && <p class="on-linkedin"><a href={note.data.linkedin} rel="noopener">{t.onLinkedin} →</a></p>}
+        {site.repliesOn && <ReplyForm lang={lang} note={note.data.key} />}
       </article>
     </div>
   </div>

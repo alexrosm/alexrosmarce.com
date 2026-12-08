@@ -1,9 +1,19 @@
 {
-  // Despliegue en Cloudflare como web estática: se sirve la carpeta dist/ tal cual.
+  // La web son archivos estáticos (carpeta dist/). El Worker solo atiende /api/*:
+  // recibe las respuestas del formulario de las notas y las guarda sin publicarlas.
   "name": "alexrosmarce-com",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Almacén de las respuestas. Cloudflare lo crea solo en el primer despliegue.
+  "kv_namespaces": [{ "binding": "RESPUESTAS" }],
+  "vars": {
+    // "1" abre el formulario. Mantener en "0" hasta que la nota de privacidad esté revisada.
+    "RESPUESTAS_ON": "0"
   }
 }

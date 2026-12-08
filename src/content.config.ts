@@ -14,6 +14,12 @@ const notas = defineCollection({
     topic: z.enum(['cuaderno', 'taller', 'fabricar', 'ia', 'circulari', 'dia']),
     project: z.string().optional(),
     idea: z.string().optional(),
+    // Enlace a la publicación de LinkedIn de esta nota, si la hay.
+    linkedin: z.string().url().optional(),
+    // Respuestas de lectores que se han incorporado a la nota.
+    respuestas: z
+      .array(z.object({ nombre: z.string(), oficio: z.string().optional(), texto: z.string() }))
+      .default([]),
     draft: z.boolean().default(false),
   }),
 });
