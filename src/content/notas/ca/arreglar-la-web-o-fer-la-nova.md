@@ -6,7 +6,7 @@ lead: La web del taller demanava actualitzacions, pedaços i un canvi de format.
 kind: decision
 topic: ia
 project: ia-taller
-idea: Abans d'arreglar una cosa vella, val la pena preguntar-se què costaria fer-la de nou.
+idea: "Abans d'arreglar una cosa vella, val la pena pensar com hi pot ajudar la IA: de vegades surt millor fer-la de nou."
 draft: false
 ---
 

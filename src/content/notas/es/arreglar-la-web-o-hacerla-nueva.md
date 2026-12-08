@@ -6,7 +6,7 @@ lead: La web del taller pedía actualizaciones, parches y un cambio de formato. 
 kind: decision
 topic: ia
 project: ia-taller
-idea: Antes de arreglar algo viejo, vale la pena preguntarse qué costaría hacerlo de nuevo.
+idea: "Antes de arreglar algo viejo, vale la pena pensar cómo puede ayudar la IA: a veces sale mejor hacerlo de nuevo."
 draft: false
 ---
 
