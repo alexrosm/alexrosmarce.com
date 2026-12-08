@@ -5,7 +5,7 @@ title: Sabes mi nombre, pero no has mirado lo que vendo
 lead: Cada vez recibo más correos comerciales aparentemente personalizados. Y yo también estoy al otro lado.
 kind: reflexion
 topic: dia
-draft: true
+draft: false
 ---
 
 Cada vez me llegan más correos promocionales. Blancos, neutros, sin diseño y aparentemente personalizados. Dos ejemplos:

@@ -5,7 +5,7 @@ title: Saps el meu nom, però no has mirat què venc
 lead: Cada cop rebo més correus comercials aparentment personalitzats. I jo també soc a l'altra banda.
 kind: reflexion
 topic: dia
-draft: true
+draft: false
 ---
 
 Cada vegada m'arriben més correus promocionals. Blancs, neutres, sense disseny i aparentment personalitzats. Dos exemples:
