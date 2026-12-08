@@ -4,13 +4,18 @@ import { ui, homePath } from '../lib/site';
 ---
 
 <Base lang="es" title={ui.es.notFound}>
-  <div class="page">
-    <article class="article">
-      <h1>{ui.es.notFound}</h1>
-      <div class="prose">
-        <p><a href={homePath('es')}>{ui.es.back}</a></p>
-        <p lang="ca">{ui.ca.notFound}. <a href={homePath('ca')}>{ui.ca.back}</a></p>
-      </div>
-    </article>
+  <header class="page-head wrap">
+    <h1>{ui.es.notFound}</h1>
+  </header>
+  <div class="band">
+    <div class="split wrap">
+      <div class="label"></div>
+      <article class="article">
+        <div class="prose">
+          <p><a href={homePath('es')}>{ui.es.back}</a></p>
+          <p lang="ca">{ui.ca.notFound}. <a href={homePath('ca')}>{ui.ca.back}</a></p>
+        </div>
+      </article>
+    </div>
   </div>
 </Base>

@@ -20,19 +20,32 @@ const notes = (await getNotes(lang)).filter((n) => n.data.project === project.da
 ---
 
 <Base lang={lang} title={project.data.title} description={project.data.text} altPath={altPath}>
-  <div class="page">
-    <article class="article">
-      <p class="meta">
-        <span class="num">{t.projects}</span>
-        <span>{t.state[project.data.state]} · {t.noteCount(notes.length)}</span>
-      </p>
-      <h1>{project.data.title}</h1>
-      <div class="prose"><Content /></div>
-    </article>
+  <header class="page-head wrap">
+    <p class="meta">
+      <b>{t.stateLong[project.data.state]}</b>
+      <span>·</span>
+      <span>{t.noteCount(notes.length)}</span>
+    </p>
+    <h1>{project.data.title}</h1>
+  </header>
+
+  <div class="band">
+    <div class="split wrap">
+      <div class="label"></div>
+      <article class="article">
+        <div class="prose"><Content /></div>
+      </article>
+    </div>
   </div>
 
-  <section class="section">
-    <div class="section-head"><h2>{t.projectNotes}</h2></div>
-    {notes.length > 0 ? <NoteList lang={lang} notes={notes} /> : <p class="foot-note">{t.noNotes}</p>}
+  <section class="band">
+    <div class="split wrap">
+      <div class="label">
+        <h2>{t.projectNotes}</h2>
+      </div>
+      <div class="body">
+        {notes.length > 0 ? <NoteList lang={lang} notes={notes} /> : <p>{t.noNotes}</p>}
+      </div>
+    </div>
   </section>
 </Base>

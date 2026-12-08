@@ -30,57 +30,59 @@ const related = [
 ---
 
 <Base lang={lang} title={note.data.title} description={note.data.lead} altPath={altPath}>
-  <div class="page">
-    <article class="article">
-      <p class="meta">
-        <span class="num">{note.data.num}</span>
-        <span>{t.kind[note.data.kind]} · {t.topic[note.data.topic]}</span>
-        {note.data.draft && <span class="draft">{t.draft}</span>}
-      </p>
-      <h1>{note.data.title}</h1>
-      <div class="prose"><Content /></div>
-      {
-        note.data.idea && (
-          <p class="idea">
-            <span>{t.idea}</span>
-            {note.data.idea}
-          </p>
-        )
-      }
-    </article>
+  <header class="page-head wrap">
+    <p class="meta">
+      <b>{note.data.num}</b>
+      <span>·</span>
+      <span>{t.kind[note.data.kind]}</span>
+      <span>·</span>
+      <span>{t.topic[note.data.topic]}</span>
+      {note.data.draft && <b>· {t.draft}</b>}
+    </p>
+    <h1>{note.data.title}</h1>
+  </header>
 
-    <aside class="aside">
-      {
-        project && (
-          <div>
-            <h2>{t.partOf}</h2>
-            <a class="box" href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
-          </div>
-        )
-      }
-      {
-        related.length > 0 && (
-          <div>
-            <h2>{t.linksTo}</h2>
-            <ul>
-              {related.map((n) => (
-                <li><a href={notePath(lang, slugOf(n))}>{n.data.title}</a></li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
-      <div>
-        <h2>{t.who}</h2>
-        <p>{t.whoText}</p>
-      </div>
-      <div>
-        <h2>{t.myProjects}</h2>
-        <ul class="out">
-          <li><a href="https://rosbcn.com" rel="noopener"><b>ROS BCN</b><span>{t.rosText}</span></a></li>
-          <li><a href="https://circulari.es" rel="noopener"><b>Circulari</b><span>{t.circulariText}</span></a></li>
-        </ul>
-      </div>
-    </aside>
+  <div class="band">
+    <div class="split wrap">
+      <aside class="aside">
+        {
+          project && (
+            <div>
+              <h2>{t.partOf}</h2>
+              <a class="strong" href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
+            </div>
+          )
+        }
+        {
+          related.length > 0 && (
+            <div>
+              <h2>{t.linksTo}</h2>
+              {related.map((n) => <a href={notePath(lang, slugOf(n))}>{n.data.title}</a>)}
+            </div>
+          )
+        }
+        <div>
+          <h2>{t.who}</h2>
+          <p>{t.whoText}</p>
+        </div>
+        <div>
+          <h2>{t.myProjects}</h2>
+          <a href="https://rosbcn.com" rel="noopener">ROS BCN</a>
+          <a href="https://circulari.es" rel="noopener">Circulari</a>
+        </div>
+      </aside>
+
+      <article class="article">
+        <div class="prose"><Content /></div>
+        {
+          note.data.idea && (
+            <p class="idea">
+              <span>{t.idea}</span>
+              {note.data.idea}
+            </p>
+          )
+        }
+      </article>
+    </div>
   </div>
 </Base>

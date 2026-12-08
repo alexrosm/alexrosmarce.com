@@ -1,9 +1,6 @@
 ---
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/caveat/500.css';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
 import { site, ui, homePath, howPath, type Lang } from '../lib/site';
 import { getVisibleProjects } from '../lib/content';
@@ -27,6 +24,7 @@ const hasProjects = (await getVisibleProjects(lang)).length > 0;
 const pageTitle = title ? `${title} · ${site.author}` : `${t.brand} · ${site.author}`;
 const pageDescription = description ?? t.description;
 const abs = (path: string) => new URL(path, Astro.site).href;
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 ---
 
 <!doctype html>
@@ -47,26 +45,38 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'ca_ES'} />
   </head>
   <body>
-    <div class="sheet">
-      <header class="top">
-        <a class="brand" href={home}>{site.author}<span>· {t.brand}</span></a>
-        <a class="cell" href={`${home}#notas`}>{t.notes}</a>
-        {hasProjects && <a class="cell" href={`${home}#proyectos`}>{t.projects}</a>}
-        <nav class="langs" aria-label="Idioma / Idioma">
+    <header class="top wrap">
+      <a class="brand" href={home}>{site.author}</a>
+      <nav>
+        <a href={`${home}#notas`}>{t.notes}</a>
+        {hasProjects && <a href={`${home}#proyectos`}>{t.projects}</a>}
+        <span class="langs">
           <a href={esPath} lang="es" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined} aria-label="Castellano">ES</a>
           <a href={caPath} lang="ca" hreflang="ca" aria-current={lang === 'ca' ? 'true' : undefined} aria-label="Català">CA</a>
-        </nav>
-      </header>
+        </span>
+      </nav>
+    </header>
 
-      <main>
-        <slot />
-      </main>
+    <main>
+      <slot />
+    </main>
 
-      <footer class="bottom">
-        <span>{site.domain}</span>
-        <span>{t.opinions}</span>
-        <a href={howPath(lang)}>{t.howTitle}</a>
-      </footer>
-    </div>
+    <footer class="bottom">
+      <div class="wrap">
+        <div class="col">
+          <span class="name">{site.author}</span>
+          <span class="dim">{t.opinions}</span>
+        </div>
+        <div class="col">
+          <span class="dim">{t.myProjects}</span>
+          <a href="https://rosbcn.com" rel="noopener">ROS BCN, {lower(t.rosText)}</a>
+          <a href="https://circulari.es" rel="noopener">Circulari, {lower(t.circulariText)}</a>
+        </div>
+        <div class="col">
+          <span class="dim">{t.aboutNotebook}</span>
+          <a href={howPath(lang)}>{t.howTitle}</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

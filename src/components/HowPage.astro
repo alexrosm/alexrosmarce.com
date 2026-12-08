@@ -11,12 +11,16 @@ const other: Lang = lang === 'es' ? 'ca' : 'es';
 ---
 
 <Base lang={lang} title={t.howTitle} description={t.howText} altPath={howPath(other)}>
-  <div class="page">
-    <article class="article">
-      <h1>{t.howTitle}</h1>
-      <div class="prose">
-        <p>{t.howText}</p>
-      </div>
-    </article>
+  <header class="page-head wrap">
+    <p class="meta"><span>{t.aboutNotebook}</span></p>
+    <h1>{t.howTitle}</h1>
+  </header>
+  <div class="band">
+    <div class="split wrap">
+      <div class="label"></div>
+      <article class="article">
+        <div class="prose"><p>{t.howText}</p></div>
+      </article>
+    </div>
   </div>
 </Base>

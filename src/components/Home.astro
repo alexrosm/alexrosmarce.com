@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Croquis from './Croquis.astro';
+import Rings from './Rings.astro';
 import NoteList from './NoteList.astro';
-import { site, ui, homePath, projectPath, type Lang } from '../lib/site';
+import { ui, homePath, projectPath, type Lang } from '../lib/site';
 import { getNotes, getVisibleProjects, slugOf } from '../lib/content';
 
 interface Props {
@@ -16,44 +16,40 @@ const other: Lang = lang === 'es' ? 'ca' : 'es';
 ---
 
 <Base lang={lang} altPath={homePath(other)}>
-  <section class="hero">
+  <section class="hero wrap">
     <div class="hero-text">
-      <h1>{t.h1a}<br />{t.h1b}</h1>
-      <p>{t.description}</p>
-      <p class="hand">{t.hand}</p>
+      <p class="kicker">{t.brand}</p>
+      <h1>{t.tagline}</h1>
+      <p class="intro">{t.description}</p>
     </div>
-    <Croquis label={t.croquisAlt} caption={t.croquisCaption} />
+    <Rings label={t.ringsAlt} caption={t.ringsCaption} />
   </section>
 
-  <dl class="block">
-    <div><dt>{t.who}</dt><dd>{site.author}</dd></div>
-    <div><dt>{t.where}</dt><dd>{site.place}</dd></div>
-    <div><dt>{t.what}</dt><dd>{t.whatValue}</dd></div>
-  </dl>
-
-  <section class="section" id="notas">
-    <div class="section-head"><h2>{t.notes}</h2></div>
-    <NoteList lang={lang} notes={notes} />
-    <p class="foot-note">{t.notesFoot}</p>
+  <section class="band" id="notas">
+    <div class="split wrap">
+      <div class="label">
+        <h2>{t.notes}</h2>
+        <p>{t.notesFoot}</p>
+      </div>
+      <div class="body">
+        <NoteList lang={lang} notes={notes} />
+      </div>
+    </div>
   </section>
 
-  {
-    projects.length > 0 && (
-      <section class="section" id="proyectos">
-        <div class="section-head"><h2>{t.projects}</h2></div>
-        {projects.map(({ project, notes: own }) => (
-          <a class="project-card" href={projectPath(lang, slugOf(project))}>
-            <span class="main">
+  <div id="proyectos">
+    {
+      projects.map(({ project, notes: own }) => (
+        <section class="project">
+          <a class="wrap" href={projectPath(lang, slugOf(project))}>
+            <span class="label">{t.stateLong[project.data.state]}</span>
+            <span class="body">
               <span class="title">{project.data.title}</span>
-              <span class="text">{project.data.text}</span>
-            </span>
-            <span class="side">
-              {t.state[project.data.state]}
-              <b>{t.noteCount(own.length)} →</b>
+              <span class="count">{t.noteCount(own.length)} →</span>
             </span>
           </a>
-        ))}
-      </section>
-    )
-  }
+        </section>
+      ))
+    }
+  </div>
 </Base>
