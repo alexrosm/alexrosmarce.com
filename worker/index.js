@@ -158,8 +158,10 @@ export default {
       if (env.RESPUESTAS) {
         const list = await env.RESPUESTAS.list({ prefix: 'respuesta:', limit: 1000 });
         guardadas = list.keys.length;
-        const stamps = list.keys.map((k) => Number(k.name.slice('respuesta:'.length).split('-')[0])).filter(Boolean);
-        if (stamps.length) ultima = new Date(Math.max(...stamps)).toISOString();
+        // La clave empieza por la fecha de llegada: AAAAMMDDHHMMSSmmm (UTC).
+        const stamps = list.keys.map((k) => k.name.slice('respuesta:'.length).split('-')[0]).filter((t) => /^\d{14}/.test(t)).sort();
+        const t = stamps[stamps.length - 1];
+        if (t) ultima = `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}Z`;
       }
       return json({ ok: true, respuestas: env.RESPUESTAS_ON === '1', almacen: Boolean(env.RESPUESTAS), guardadas, ultima });
     }
