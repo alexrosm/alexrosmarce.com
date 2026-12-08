@@ -92,6 +92,8 @@ a:hover { color: var(--muted); }
 .prose ol, .prose ul { margin: 0 0 20px; padding-left: 28px; }
 .prose li { margin-bottom: 12px; }
 .prose strong { font-weight: 600; }
+.prose blockquote { margin: 0 0 20px; padding: 18px 22px; background: #f3f3f1; font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--soft); }
+.prose blockquote p { margin: 0; }
 .idea { margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--ink); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; }
 .idea span { display: block; margin-bottom: 14px; font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--muted); }
 
