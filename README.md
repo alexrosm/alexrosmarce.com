@@ -6,7 +6,7 @@ Cuaderno de taller de Àlex Ros. Web estática hecha con [Astro](https://astro.b
 
 - `src/content/notas/es/` y `src/content/notas/ca/`: una nota por archivo Markdown, en cada idioma.
 - `src/content/proyectos/es/` y `.../ca/`: los proyectos.
-- `src/lib/site.ts`: nombre, dominio, correo de contacto y todos los textos fijos de la web en los dos idiomas.
+- `src/lib/site.ts`: nombre, dominio y todos los textos fijos de la web en los dos idiomas.
 - `src/styles/global.css`: el diseño.
 
 ## Añadir una nota

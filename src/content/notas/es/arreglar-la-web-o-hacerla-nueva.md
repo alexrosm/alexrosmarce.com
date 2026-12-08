@@ -14,16 +14,22 @@ La web del taller, rosbcn.com, estaba hecha con WordPress y llevaba años funcio
 
 ## El problema
 
-La lista era larga: actualizar WordPress, arreglar vulnerabilidades, actualizar los plugins y adaptar el formato. Ninguna de esas tareas mejoraba la web. Solo servían para que siguiera funcionando.
+La lista era larga: actualizar WordPress, el tema y los plugins, subir la versión de PHP del servidor, arreglar vulnerabilidades y adaptar el formato. Además iba lenta, y no sabíamos bien por qué. Ninguna de esas tareas mejoraba la web. Solo servían para que siguiera funcionando.
 
 ## Las opciones
 
 1. **Ponerla al día.** Hacer toda la lista y volver a empezar la próxima vez que algo quede anticuado.
 2. **Hacerla de nuevo con ayuda de inteligencia artificial.**
 
+## Por qué podíamos empezar de cero
+
+Nuestra web pública es un expositor para quien nos busca. La información es estática y general, y cambia poco. Por eso hacerla de nuevo era una opción real.
+
 ## Qué elegimos
 
-La segunda. La hicimos de nuevo trabajando con una IA: nosotros decidíamos qué tenía que decir la web y cómo tenía que verse, y ella escribía el código.
+La segunda. La hicimos de nuevo trabajando con una IA, en una sola sesión de trabajo. Fue sencillo, y ayuda que yo ya tenía experiencia con webs.
+
+No cambiamos gran cosa. Partimos del diseño que ya teníamos y usamos las mismas fotos, así que por fuera se parece mucho a la anterior.
 
 ## Qué viene ahora
 

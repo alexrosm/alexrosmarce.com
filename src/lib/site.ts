@@ -1,9 +1,8 @@
-// Datos generales del sitio. Rellena "email" para que aparezca el enlace de contacto.
+// Datos generales del sitio.
 export const site = {
   author: 'Àlex Ros',
   domain: 'alexrosmarce.com',
   place: 'Begues, Barcelona',
-  email: '',
 };
 
 export type Lang = 'es' | 'ca';
@@ -36,7 +35,6 @@ export const ui = {
     howTitle: 'Cómo se hace este cuaderno',
     howText:
       'Las ideas, las decisiones y lo que cuento son míos y del taller. Uso inteligencia artificial para ordenar los textos, traducirlos al catalán y construir esta web. Nada se publica sin que yo lo lea y lo apruebe.',
-    contact: 'Escríbeme',
     back: 'Volver a la portada',
     notFound: 'Esta hoja no existe',
     draft: 'Borrador: no se publica',
@@ -76,7 +74,6 @@ export const ui = {
     howTitle: 'Com es fa aquest quadern',
     howText:
       'Les idees, les decisions i el que explico són meves i del taller. Faig servir intel·ligència artificial per ordenar els textos, traduir-los al castellà i construir aquesta web. No es publica res sense que jo ho llegeixi i ho aprovi.',
-    contact: 'Escriu-me',
     back: 'Tornar a la portada',
     notFound: 'Aquest full no existeix',
     draft: 'Esborrany: no es publica',

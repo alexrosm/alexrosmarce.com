@@ -27,4 +27,4 @@ Un quadern. Notes curtes sobre el que ens passa de veritat: decisions que prenem
 
 Al taller, escriure per què decidim una cosa és la manera més barata de no haver-la de decidir una altra vegada. Als qui treballen amb un taller, o volen fer-ho, els ensenya com pensem i si això és vàlid per a ells. I a mi m'obliga a ordenar les idees. D'aquí a uns anys vull poder tornar aquí i veure què pensàvem, en què vam encertar i en què no.
 
-Si fabriques, dissenyes o encarregues mobles i alguna cosa del que llegeixis aquí no et quadra, escriu-me. És la millor manera que surti la nota següent.
+Si fabriques, dissenyes o encarregues mobles i alguna cosa del que llegeixis aquí no et quadra, m'interessa saber-ho. És la millor manera que surti la nota següent.

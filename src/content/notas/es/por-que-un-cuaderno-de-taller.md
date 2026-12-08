@@ -27,4 +27,4 @@ Un cuaderno. Notas cortas sobre lo que nos pasa de verdad: decisiones que tomamo
 
 En el taller, escribir por qué decidimos algo es la forma más barata de no tener que decidirlo otra vez. A quienes trabajan con un taller, o quieren hacerlo, les enseña cómo pensamos y si eso es válido para ellos. Y a mí me obliga a ordenar las ideas. Dentro de unos años quiero poder volver aquí y ver qué pensábamos, en qué acertamos y en qué no.
 
-Si fabricas, diseñas o encargas muebles y algo de lo que leas aquí no te cuadra, escríbeme. Es la mejor forma de que salga la siguiente nota.
+Si fabricas, diseñas o encargas muebles y algo de lo que leas aquí no te cuadra, me interesa saberlo. Es la mejor forma de que salga la siguiente nota.
