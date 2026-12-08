@@ -30,7 +30,8 @@ export const ui = {
     linksTo: 'Enlaza con',
     projectNotes: 'Notas de este proyecto',
     noNotes: 'Todavía no hay notas publicadas en este proyecto.',
-    whoText: 'Àlex Ros. Fabrico con madera en Begues, cerca de Barcelona.',
+    whoText:
+      'Àlex Ros. Fabrico con madera en Begues, cerca de Barcelona. En el taller investigamos para qué sirve la IA y cómo aplicarla a nuestro día a día.',
     myProjects: 'Mis proyectos',
     rosText: 'Carpintería en Begues',
     circulariText: 'Mobiliario infantil circular',
@@ -72,7 +73,8 @@ export const ui = {
     linksTo: 'Enllaça amb',
     projectNotes: 'Notes d’aquest projecte',
     noNotes: 'Encara no hi ha notes publicades en aquest projecte.',
-    whoText: 'Àlex Ros. Fabrico amb fusta a Begues, a prop de Barcelona.',
+    whoText:
+      'Àlex Ros. Fabrico amb fusta a Begues, a prop de Barcelona. Al taller investiguem per a què serveix la IA i com aplicar-la al nostre dia a dia.',
     myProjects: 'Els meus projectes',
     rosText: 'Fusteria a Begues',
     circulariText: 'Mobiliari infantil circular',
