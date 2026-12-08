@@ -31,6 +31,9 @@ export const ui = {
     projectNotes: 'Notas de este proyecto',
     noNotes: 'Todavía no hay notas publicadas en este proyecto.',
     whoText: 'Àlex Ros. Fabrico con madera en Begues, cerca de Barcelona.',
+    myProjects: 'Mis proyectos',
+    rosText: 'Carpintería en Begues',
+    circulariText: 'Mobiliario infantil circular',
     opinions: 'Opiniones personales',
     howTitle: 'Cómo se hace este cuaderno',
     howText:
@@ -70,6 +73,9 @@ export const ui = {
     projectNotes: 'Notes d’aquest projecte',
     noNotes: 'Encara no hi ha notes publicades en aquest projecte.',
     whoText: 'Àlex Ros. Fabrico amb fusta a Begues, a prop de Barcelona.',
+    myProjects: 'Els meus projectes',
+    rosText: 'Fusteria a Begues',
+    circulariText: 'Mobiliari infantil circular',
     opinions: 'Opinions personals',
     howTitle: 'Com es fa aquest quadern',
     howText:

@@ -27,9 +27,19 @@ La nostra web pública és un expositor per a qui ens busca. La informació és 
 
 ## Què vam triar
 
-La segona. La vam fer de nou treballant amb una IA, en una sola sessió de treball. Va ser senzill, i ajuda que jo ja tenia experiència amb webs.
+La segona. Vaig demanar a una IA que revisés la web i la refés igual, però sobre un sistema més ràpid.
 
-No vam canviar gaire cosa. Vam partir del disseny que ja teníem i vam fer servir les mateixes fotos, així que per fora s'assembla molt a l'anterior.
+El primer que va fer va ser mesurar. El servidor trigava gairebé quatre segons a començar a respondre, abans d'enviar res. Aquí hi havia la lentitud que no sabíem explicar.
+
+La primera versió completa va sortir el mateix dia: 115 pàgines en català, castellà i anglès, amb les mateixes adreces que l'antiga per no perdre la posició a Google. No vam canviar gaire cosa. Vam partir del disseny que ja teníem i vam fer servir les mateixes fotos, així que per fora s'assembla molt a l'anterior. Per dins ja no hi ha WordPress ni base de dades: són pàgines ja fetes, sense res a actualitzar.
+
+Va ser senzill, i ajuda que jo ja tenia experiència amb webs.
+
+## El que es va haver de corregir
+
+No va sortir bé a la primera. Una pàgina no seguia el format de les altres. Les fotos de la portada no passaven, per un error que també deixava sense funcionar altres parts. I al mòbil el menú quedava amagat darrere la capçalera. Els tres errors els vaig veure jo en revisar, i la IA els va arreglar quan els hi vaig assenyalar. L'endemà encara estàvem amb el menú del mòbil.
+
+També va escriure alguns textos nous pel seu compte, que cal revisar abans de donar-los per bons.
 
 ## Què ve ara
 
