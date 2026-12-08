@@ -6,7 +6,7 @@ lead: A Circulari el client rep una foto del seu moble i la mateixa llista amb q
 kind: decision
 topic: circulari
 idea: El que rep el client ha de sortir de la feina que ja fem, no d'una feina a part.
-draft: true
+draft: false
 ---
 
 A Circulari fabriquem mobles infantils de fusta. Des que algú compra fins que rep el seu moble passen uns dies en què no sap res. Volíem que formés part del procés, i coneixíem el risc: prometre un seguiment que al cap d'uns mesos ningú pogués complir.

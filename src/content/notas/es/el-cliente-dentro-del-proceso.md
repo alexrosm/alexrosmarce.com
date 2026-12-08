@@ -6,7 +6,7 @@ lead: En Circulari el cliente recibe una foto de su mueble y la misma lista con 
 kind: decision
 topic: circulari
 idea: Lo que recibe el cliente tiene que salir del trabajo que ya hacemos, no de un trabajo aparte.
-draft: true
+draft: false
 ---
 
 En Circulari fabricamos muebles infantiles de madera. Desde que alguien compra hasta que recibe su mueble pasan unos días en los que no sabe nada. Queríamos que formara parte del proceso, y conocíamos el riesgo: prometer un seguimiento que al cabo de unos meses nadie pudiera cumplir.
