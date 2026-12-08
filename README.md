@@ -22,7 +22,7 @@ num: "004"                      # número de la nota
 title: Título de la nota
 lead: Una frase que se ve en la portada.
 kind: decision                  # decision | pregunta
-topic: taller                   # cuaderno | taller | fabricar
+topic: taller                   # cuaderno | taller | fabricar | ia
 project: sistema-gestion        # opcional: key del proyecto
 idea: La idea en una frase.     # opcional
 draft: true                     # true = no se publica

@@ -11,7 +11,7 @@ const notas = defineCollection({
     title: z.string(),
     lead: z.string(),
     kind: z.enum(['decision', 'pregunta']),
-    topic: z.enum(['cuaderno', 'taller', 'fabricar']),
+    topic: z.enum(['cuaderno', 'taller', 'fabricar', 'ia']),
     project: z.string().optional(),
     idea: z.string().optional(),
     draft: z.boolean().default(false),
