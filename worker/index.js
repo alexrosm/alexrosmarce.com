@@ -152,7 +152,16 @@ export default {
     const { pathname } = new URL(request.url);
 
     if (pathname === '/api/estado') {
-      return json({ ok: true, respuestas: env.RESPUESTAS_ON === '1', almacen: Boolean(env.RESPUESTAS) });
+      // Solo cuenta cuántas respuestas hay guardadas y cuándo llegó la última. Nunca su contenido.
+      let guardadas = null;
+      let ultima = null;
+      if (env.RESPUESTAS) {
+        const list = await env.RESPUESTAS.list({ prefix: 'respuesta:', limit: 1000 });
+        guardadas = list.keys.length;
+        const stamps = list.keys.map((k) => Number(k.name.slice('respuesta:'.length).split('-')[0])).filter(Boolean);
+        if (stamps.length) ultima = new Date(Math.max(...stamps)).toISOString();
+      }
+      return json({ ok: true, respuestas: env.RESPUESTAS_ON === '1', almacen: Boolean(env.RESPUESTAS), guardadas, ultima });
     }
     if (pathname === '/api/respuesta') {
       if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
