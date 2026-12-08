@@ -3,6 +3,7 @@
   // recibe las respuestas del formulario de las notas y las guarda sin publicarlas.
   "name": "alexrosmarce-com",
   "compatibility_date": "2026-12-01",
+  "keep_vars": true,
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
@@ -14,6 +15,6 @@
   "kv_namespaces": [{ "binding": "RESPUESTAS" }],
   "vars": {
     // "1" abre el formulario. Mantener en "0" hasta que la nota de privacidad esté revisada.
-    "RESPUESTAS_ON": "0"
+    "RESPUESTAS_ON": "1"
   }
 }

@@ -5,7 +5,7 @@ export const site = {
   place: 'Begues, Barcelona',
   // true enseña el formulario de respuestas al final de cada nota.
   // Debe ir a la par con RESPUESTAS_ON en wrangler.jsonc.
-  repliesOn: false,
+  repliesOn: true,
 };
 
 export type Lang = 'es' | 'ca';
