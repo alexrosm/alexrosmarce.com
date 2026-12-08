@@ -1,0 +1,91 @@
+// Datos generales del sitio. Rellena "email" para que aparezca el enlace de contacto.
+export const site = {
+  author: 'Àlex Ros',
+  domain: 'alexrosmarce.com',
+  place: 'Begues, Barcelona',
+  email: '',
+};
+
+export type Lang = 'es' | 'ca';
+export const langs: Lang[] = ['es', 'ca'];
+
+export const ui = {
+  es: {
+    brand: 'Cuaderno de taller',
+    h1a: 'Cuaderno',
+    h1b: 'de taller',
+    description:
+      'Me llamo Àlex y fabrico con madera. Aquí apunto lo que hacemos en el taller, lo que decidimos y lo que aprendemos por el camino.',
+    hand: 'apuntar el porqué, no solo el qué',
+    croquisAlt: 'Croquis de una unión a caja y espiga',
+    croquisCaption: 'Así encajan dos piezas sin un solo tornillo. Se llama caja y espiga.',
+    who: 'Quién escribe',
+    where: 'Desde dónde',
+    what: 'De qué va',
+    whatValue: 'Fabricar con madera y dirigir un taller',
+    notes: 'Notas',
+    projects: 'Proyectos',
+    notesFoot: 'Las notas no llevan fecha. Como los planos, se corrigen cuando aprendemos algo nuevo.',
+    idea: 'La idea en una frase',
+    partOf: 'Forma parte de',
+    linksTo: 'Enlaza con',
+    projectNotes: 'Notas de este proyecto',
+    noNotes: 'Todavía no hay notas publicadas en este proyecto.',
+    whoText: 'Àlex Ros. Fabrico con madera en Begues, cerca de Barcelona.',
+    opinions: 'Opiniones personales',
+    contact: 'Escríbeme',
+    back: 'Volver a la portada',
+    notFound: 'Esta hoja no existe',
+    draft: 'Borrador: no se publica',
+    kind: { decision: 'Una decisión', pregunta: 'Una pregunta abierta' },
+    topic: {
+      cuaderno: 'Sobre este cuaderno',
+      taller: 'El taller por dentro',
+      fabricar: 'Fabricar para otros',
+    },
+    state: { 'en-marcha': 'En marcha', cerrado: 'Cerrado' },
+    noteCount: (n: number) => (n === 1 ? '1 nota' : `${n} notas`),
+  },
+  ca: {
+    brand: 'Quadern de taller',
+    h1a: 'Quadern',
+    h1b: 'de taller',
+    description:
+      'Em dic Àlex i fabrico amb fusta. Aquí apunto el que fem al taller, el que decidim i el que aprenem pel camí.',
+    hand: 'apuntar el perquè, no només el què',
+    croquisAlt: 'Croquis d’una unió de caixa i metxa',
+    croquisCaption: 'Així encaixen dues peces sense ni un cargol. Se’n diu caixa i metxa.',
+    who: 'Qui escriu',
+    where: 'Des d’on',
+    what: 'De què va',
+    whatValue: 'Fabricar amb fusta i dirigir un taller',
+    notes: 'Notes',
+    projects: 'Projectes',
+    notesFoot: 'Les notes no porten data. Com els plànols, es corregeixen quan aprenem alguna cosa nova.',
+    idea: 'La idea en una frase',
+    partOf: 'Forma part de',
+    linksTo: 'Enllaça amb',
+    projectNotes: 'Notes d’aquest projecte',
+    noNotes: 'Encara no hi ha notes publicades en aquest projecte.',
+    whoText: 'Àlex Ros. Fabrico amb fusta a Begues, a prop de Barcelona.',
+    opinions: 'Opinions personals',
+    contact: 'Escriu-me',
+    back: 'Tornar a la portada',
+    notFound: 'Aquest full no existeix',
+    draft: 'Esborrany: no es publica',
+    kind: { decision: 'Una decisió', pregunta: 'Una pregunta oberta' },
+    topic: {
+      cuaderno: 'Sobre aquest quadern',
+      taller: 'El taller per dins',
+      fabricar: 'Fabricar per a altres',
+    },
+    state: { 'en-marcha': 'En marxa', cerrado: 'Tancat' },
+    noteCount: (n: number) => (n === 1 ? '1 nota' : `${n} notes`),
+  },
+};
+
+export const homePath = (lang: Lang) => (lang === 'es' ? '/' : '/ca/');
+export const notePath = (lang: Lang, slug: string) =>
+  lang === 'es' ? `/notas/${slug}/` : `/ca/notes/${slug}/`;
+export const projectPath = (lang: Lang, slug: string) =>
+  lang === 'es' ? `/proyectos/${slug}/` : `/ca/projectes/${slug}/`;

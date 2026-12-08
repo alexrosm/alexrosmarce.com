@@ -1,0 +1,79 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ui, notePath, projectPath, homePath, type Lang } from '../lib/site';
+import { getNotes, getProjects, slugOf, type Note } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  note: Note;
+}
+const { lang, note } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+const { Content } = await render(note);
+
+// La misma nota en el otro idioma (comparten "key").
+const twin = (await getNotes(other)).find((n) => n.data.key === note.data.key);
+const altPath = twin ? notePath(other, slugOf(twin)) : homePath(other);
+
+const project = note.data.project
+  ? (await getProjects(lang)).find((p) => p.data.key === note.data.project)
+  : undefined;
+
+// Otras notas: primero las del mismo tema, luego el resto.
+const others = (await getNotes(lang)).filter((n) => n.id !== note.id);
+const related = [
+  ...others.filter((n) => n.data.topic === note.data.topic),
+  ...others.filter((n) => n.data.topic !== note.data.topic),
+].slice(0, 3);
+---
+
+<Base lang={lang} title={note.data.title} description={note.data.lead} altPath={altPath}>
+  <div class="page">
+    <article class="article">
+      <p class="meta">
+        <span class="num">{note.data.num}</span>
+        <span>{t.kind[note.data.kind]} · {t.topic[note.data.topic]}</span>
+        {note.data.draft && <span class="draft">{t.draft}</span>}
+      </p>
+      <h1>{note.data.title}</h1>
+      <div class="prose"><Content /></div>
+      {
+        note.data.idea && (
+          <p class="idea">
+            <span>{t.idea}</span>
+            {note.data.idea}
+          </p>
+        )
+      }
+    </article>
+
+    <aside class="aside">
+      {
+        project && (
+          <div>
+            <h2>{t.partOf}</h2>
+            <a class="box" href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
+          </div>
+        )
+      }
+      {
+        related.length > 0 && (
+          <div>
+            <h2>{t.linksTo}</h2>
+            <ul>
+              {related.map((n) => (
+                <li><a href={notePath(lang, slugOf(n))}>{n.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <div>
+        <h2>{t.who}</h2>
+        <p>{t.whoText}</p>
+      </div>
+    </aside>
+  </div>
+</Base>

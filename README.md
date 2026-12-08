@@ -1,0 +1,46 @@
+# alexrosmarce.com
+
+Cuaderno de taller de Àlex Ros. Web estática hecha con [Astro](https://astro.build), en castellano y catalán.
+
+## Cómo está organizado
+
+- `src/content/notas/es/` y `src/content/notas/ca/`: una nota por archivo Markdown, en cada idioma.
+- `src/content/proyectos/es/` y `.../ca/`: los proyectos.
+- `src/lib/site.ts`: nombre, dominio, correo de contacto y todos los textos fijos de la web en los dos idiomas.
+- `src/styles/global.css`: el diseño.
+
+## Añadir una nota
+
+1. Crea un archivo en `src/content/notas/es/` y otro en `src/content/notas/ca/`. El nombre del archivo es la dirección de la página.
+2. Los dos archivos comparten la misma `key`; así el selector de idioma sabe que son la misma nota.
+3. Cabecera de cada archivo:
+
+```yaml
+---
+key: identificador-comun        # igual en es y ca
+num: "004"                      # número de la nota
+title: Título de la nota
+lead: Una frase que se ve en la portada.
+kind: decision                  # decision | pregunta
+topic: taller                   # cuaderno | taller | fabricar
+project: sistema-gestion        # opcional: key del proyecto
+idea: La idea en una frase.     # opcional
+draft: true                     # true = no se publica
+---
+```
+
+Las notas con `draft: true` se ven en local pero no salen en la web publicada. Para publicarlas, cambia a `draft: false`.
+
+Un proyecto solo aparece en la web cuando tiene al menos una nota publicada.
+
+## Trabajar en local
+
+```
+npm install
+npm run dev      # http://localhost:4321 (se ven los borradores)
+npm run build    # genera la web en dist/
+```
+
+## Publicación
+
+Cloudflare Pages, conectado a este repositorio: comando `npm run build`, carpeta de salida `dist`.

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Croquis from './Croquis.astro';
+import NoteList from './NoteList.astro';
+import { site, ui, homePath, projectPath, type Lang } from '../lib/site';
+import { getNotes, getVisibleProjects, slugOf } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const notes = await getNotes(lang);
+const projects = await getVisibleProjects(lang);
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+---
+
+<Base lang={lang} altPath={homePath(other)}>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{t.h1a}<br />{t.h1b}</h1>
+      <p>{t.description}</p>
+      <p class="hand">{t.hand}</p>
+    </div>
+    <Croquis label={t.croquisAlt} caption={t.croquisCaption} />
+  </section>
+
+  <dl class="block">
+    <div><dt>{t.who}</dt><dd>{site.author}</dd></div>
+    <div><dt>{t.where}</dt><dd>{site.place}</dd></div>
+    <div><dt>{t.what}</dt><dd>{t.whatValue}</dd></div>
+  </dl>
+
+  <section class="section" id="notas">
+    <div class="section-head"><h2>{t.notes}</h2></div>
+    <NoteList lang={lang} notes={notes} />
+    <p class="foot-note">{t.notesFoot}</p>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="section" id="proyectos">
+        <div class="section-head"><h2>{t.projects}</h2></div>
+        {projects.map(({ project, notes: own }) => (
+          <a class="project-card" href={projectPath(lang, slugOf(project))}>
+            <span class="main">
+              <span class="title">{project.data.title}</span>
+              <span class="text">{project.data.text}</span>
+            </span>
+            <span class="side">
+              {t.state[project.data.state]}
+              <b>{t.noteCount(own.length)} →</b>
+            </span>
+          </a>
+        ))}
+      </section>
+    )
+  }
+</Base>

@@ -1,0 +1,31 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Cada nota existe en dos archivos (es/ y ca/) que comparten la misma "key".
+const notas = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notas' }),
+  schema: z.object({
+    key: z.string(),
+    num: z.string(),
+    title: z.string(),
+    lead: z.string(),
+    kind: z.enum(['decision', 'pregunta']),
+    topic: z.enum(['cuaderno', 'taller', 'fabricar']),
+    project: z.string().optional(),
+    idea: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const proyectos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/proyectos' }),
+  schema: z.object({
+    key: z.string(),
+    title: z.string(),
+    text: z.string(),
+    state: z.enum(['en-marcha', 'cerrado']),
+  }),
+});
+
+export const collections = { notas, proyectos };

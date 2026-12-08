@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NoteList from './NoteList.astro';
+import { ui, projectPath, homePath, type Lang } from '../lib/site';
+import { getNotes, getProjects, slugOf, type Project } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+const { Content } = await render(project);
+
+const twin = (await getProjects(other)).find((p) => p.data.key === project.data.key);
+const altPath = twin ? projectPath(other, slugOf(twin)) : homePath(other);
+const notes = (await getNotes(lang)).filter((n) => n.data.project === project.data.key);
+---
+
+<Base lang={lang} title={project.data.title} description={project.data.text} altPath={altPath}>
+  <div class="page">
+    <article class="article">
+      <p class="meta">
+        <span class="num">{t.projects}</span>
+        <span>{t.state[project.data.state]} · {t.noteCount(notes.length)}</span>
+      </p>
+      <h1>{project.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>{t.projectNotes}</h2></div>
+    {notes.length > 0 ? <NoteList lang={lang} notes={notes} /> : <p class="foot-note">{t.noNotes}</p>}
+  </section>
+</Base>

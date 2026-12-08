@@ -1,0 +1,32 @@
+---
+import { ui, notePath, type Lang } from '../lib/site';
+import { slugOf, type Note } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  notes: Note[];
+}
+const { lang, notes } = Astro.props;
+const t = ui[lang];
+---
+
+<ul class="notes">
+  {
+    notes.map((n) => (
+      <li>
+        <a href={notePath(lang, slugOf(n))}>
+          <span class="num">{n.data.num}</span>
+          <span class="main">
+            <span class="title">{n.data.title}</span>
+            <span class="lead">{n.data.lead}</span>
+            {n.data.draft && <span class="draft">{t.draft}</span>}
+          </span>
+          <span class="meta">
+            <b>{t.kind[n.data.kind]}</b>
+            <span>{t.topic[n.data.topic]}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
