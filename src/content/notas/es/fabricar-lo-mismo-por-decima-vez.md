@@ -7,7 +7,7 @@ kind: decision
 topic: taller
 project: sistema-gestion
 idea: Quien lo fabrique la próxima vez empieza donde lo dejó el anterior.
-draft: true
+draft: false
 ---
 
 En el taller hay artículos que fabricamos una y otra vez. Y casi nunca los hace la misma persona.

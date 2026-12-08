@@ -7,7 +7,7 @@ kind: decision
 topic: taller
 project: sistema-gestion
 idea: Qui el fabriqui la propera vegada comença on ho va deixar l'anterior.
-draft: true
+draft: false
 ---
 
 Al taller hi ha articles que fabriquem una vegada i una altra. I gairebé mai els fa la mateixa persona.
