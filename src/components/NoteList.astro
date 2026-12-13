@@ -5,19 +5,17 @@ import { slugOf, type Note } from '../lib/content';
 interface Props {
   lang: Lang;
   notes: Note[];
-  /** true: en lugar del número de nota se ve "Paso 1, 2, 3…" (páginas de proyecto). */
-  steps?: boolean;
 }
-const { lang, notes, steps = false } = Astro.props;
+const { lang, notes } = Astro.props;
 const t = ui[lang];
 ---
 
 <ul class="notes">
   {
-    notes.map((n, i) => (
+    notes.map((n) => (
       <li>
         <a href={notePath(lang, slugOf(n))}>
-          <span class="num">{steps ? t.step(i + 1) : n.data.num}</span>
+          <span class="num">{n.data.num}</span>
           <span class="main">
             <span class="title">{n.data.title}</span>
             <span class="lead">{n.data.lead}</span>

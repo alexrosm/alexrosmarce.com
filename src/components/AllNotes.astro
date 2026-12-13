@@ -43,9 +43,9 @@ const byTopic = topics
                 <a href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
               </h3>
               <ol>
-                {own.map((n, i) => (
+                {own.map((n) => (
                   <li>
-                    <span class="n">{t.step(i + 1)}</span>
+                    <span class="n">{n.data.num}</span>
                     <a href={notePath(lang, slugOf(n))}>{n.data.title}</a>
                   </li>
                 ))}

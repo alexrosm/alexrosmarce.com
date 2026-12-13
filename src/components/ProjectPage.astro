@@ -46,7 +46,7 @@ const notes = await getProjectNotes(lang, project.data.key);
         <p>{t.readInOrder}</p>
       </div>
       <div class="body">
-        {notes.length > 0 ? <NoteList lang={lang} notes={notes} steps /> : <p>{t.noNotes}</p>}
+        {notes.length > 0 ? <NoteList lang={lang} notes={notes} /> : <p>{t.noNotes}</p>}
       </div>
     </div>
   </section>
