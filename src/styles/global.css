@@ -65,6 +65,22 @@ a:hover { color: var(--muted); }
 .notes .meta { flex: 0 0 170px; font-size: 14px; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; }
 .draft { font-size: 13px; font-weight: 600; }
 
+/* Enlace a todas las notas, en portada */
+.see-all { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); font-size: 19px; font-weight: 600; }
+
+/* Índice de notas */
+.index { display: flex; flex-direction: column; gap: 44px; }
+.index-group h3 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.index-group h3 a { text-decoration: none; }
+.index-group h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.index-group h3 .count { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.index-group ol { list-style: none; margin: 0; padding: 0; }
+.index-group li { display: flex; gap: 6px 20px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--rule); font-family: var(--serif); font-size: 20px; line-height: 1.4; }
+.index-group li .n { flex: 0 0 64px; font-family: var(--sans); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-group li a { text-decoration: none; }
+.index-group li a:hover { text-decoration: underline; }
+.split > .label .topic-link { font-size: 15px; }
+
 /* Proyecto */
 .project { background: var(--ink); color: var(--paper); }
 .project + .project { border-top: 1px solid #4a4a4a; }
@@ -96,6 +112,18 @@ a:hover { color: var(--muted); }
 .prose blockquote p { margin: 0; }
 .idea { margin: 64px 0 0; padding-top: 28px; border-top: 1px solid var(--ink); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; }
 .idea span { display: block; margin-bottom: 14px; font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+
+/* "Ahora" en la página de proyecto */
+.now { margin: 0; max-width: 720px; font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+.now b { font-family: var(--sans); font-weight: 600; margin-right: 6px; }
+.page-head .meta a { color: var(--muted); }
+
+/* Pasos de un proyecto, al final de la nota */
+.steps { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; }
+.steps a { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+.steps a span { font-size: 15px; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+.steps a:hover { text-decoration: underline; }
+.steps .next { text-align: right; align-items: flex-end; }
 
 /* Respuestas de lectores */
 .answers { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--ink); }

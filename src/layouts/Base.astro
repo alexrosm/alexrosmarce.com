@@ -2,7 +2,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
-import { site, ui, homePath, howPath, type Lang } from '../lib/site';
+import { site, ui, homePath, howPath, notesPath, type Lang } from '../lib/site';
 import { getVisibleProjects } from '../lib/content';
 
 interface Props {
@@ -48,7 +48,7 @@ const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
     <header class="top wrap">
       <a class="brand" href={home}>{site.author}</a>
       <nav>
-        <a href={`${home}#notas`}>{t.notes}</a>
+        <a href={notesPath(lang)}>{t.notes}</a>
         {hasProjects && <a href={`${home}#proyectos`}>{t.projects}</a>}
         <span class="langs">
           <a href={esPath} lang="es" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined} aria-label="Castellano">ES</a>

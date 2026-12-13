@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NoteList from './NoteList.astro';
 import { ui, projectPath, homePath, type Lang } from '../lib/site';
-import { getNotes, getProjects, slugOf, type Project } from '../lib/content';
+import { getProjects, getProjectNotes, slugOf, type Project } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -16,7 +16,7 @@ const { Content } = await render(project);
 
 const twin = (await getProjects(other)).find((p) => p.data.key === project.data.key);
 const altPath = twin ? projectPath(other, slugOf(twin)) : homePath(other);
-const notes = (await getNotes(lang)).filter((n) => n.data.project === project.data.key);
+const notes = await getProjectNotes(lang, project.data.key);
 ---
 
 <Base lang={lang} title={project.data.title} description={project.data.text} altPath={altPath}>
@@ -27,6 +27,7 @@ const notes = (await getNotes(lang)).filter((n) => n.data.project === project.da
       <span>{t.noteCount(notes.length)}</span>
     </p>
     <h1>{project.data.title}</h1>
+    {project.data.now && <p class="now"><b>{t.now}</b> {project.data.now}</p>}
   </header>
 
   <div class="band">
@@ -42,9 +43,10 @@ const notes = (await getNotes(lang)).filter((n) => n.data.project === project.da
     <div class="split wrap">
       <div class="label">
         <h2>{t.projectNotes}</h2>
+        <p>{t.readInOrder}</p>
       </div>
       <div class="body">
-        {notes.length > 0 ? <NoteList lang={lang} notes={notes} /> : <p>{t.noNotes}</p>}
+        {notes.length > 0 ? <NoteList lang={lang} notes={notes} steps /> : <p>{t.noNotes}</p>}
       </div>
     </div>
   </section>

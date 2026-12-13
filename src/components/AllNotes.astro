@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, notePath, projectPath, topicPath, notesPath, topics, type Lang } from '../lib/site';
+import { getNotes, getVisibleProjects, getProjectNotes, slugOf } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+
+const notes = await getNotes(lang);
+const projects = await Promise.all(
+  (await getVisibleProjects(lang)).map(async ({ project }) => ({
+    project,
+    notes: await getProjectNotes(lang, project.data.key),
+  })),
+);
+const loose = notes.filter((n) => !n.data.project).sort((a, b) => a.data.num.localeCompare(b.data.num));
+const byTopic = topics
+  .map((topic) => ({ topic, notes: notes.filter((n) => n.data.topic === topic) }))
+  .filter((g) => g.notes.length > 0);
+---
+
+<Base lang={lang} title={t.allNotes} altPath={notesPath(other)}>
+  <header class="page-head wrap">
+    <p class="meta"><span>{t.noteCount(notes.length)}</span></p>
+    <h1>{t.allNotes}</h1>
+  </header>
+
+  <section class="band">
+    <div class="split wrap">
+      <div class="label">
+        <h2>{t.byProject}</h2>
+        <p>{t.indexFoot}</p>
+      </div>
+      <div class="body index">
+        {
+          projects.map(({ project, notes: own }) => (
+            <div class="index-group">
+              <h3>
+                <a href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
+              </h3>
+              <ol>
+                {own.map((n, i) => (
+                  <li>
+                    <span class="n">{t.step(i + 1)}</span>
+                    <a href={notePath(lang, slugOf(n))}>{n.data.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+        {
+          loose.length > 0 && (
+            <div class="index-group">
+              <h3>{t.looseNotes}</h3>
+              <ol>
+                {loose.map((n) => (
+                  <li>
+                    <span class="n">{n.data.num}</span>
+                    <a href={notePath(lang, slugOf(n))}>{n.data.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="split wrap">
+      <div class="label">
+        <h2>{t.byTopic}</h2>
+      </div>
+      <div class="body index">
+        {
+          byTopic.map(({ topic, notes: own }) => (
+            <div class="index-group">
+              <h3>
+                <a href={topicPath(lang, topic)}>{t.topic[topic]}</a>
+                <span class="count">{t.noteCount(own.length)}</span>
+              </h3>
+              <ol>
+                {own.map((n) => (
+                  <li>
+                    <span class="n">{n.data.num}</span>
+                    <a href={notePath(lang, slugOf(n))}>{n.data.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

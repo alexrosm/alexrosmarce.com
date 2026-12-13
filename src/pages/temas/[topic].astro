@@ -1,0 +1,13 @@
+---
+import TopicPage from '../../components/TopicPage.astro';
+import { getNotes } from '../../lib/content';
+import { topics } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const notes = await getNotes('es');
+  return topics.filter((topic) => notes.some((n) => n.data.topic === topic)).map((topic) => ({ params: { topic } }));
+}
+const { topic } = Astro.params as { topic: (typeof topics)[number] };
+---
+
+<TopicPage lang="es" topic={topic} />

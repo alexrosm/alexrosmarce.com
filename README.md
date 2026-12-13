@@ -24,6 +24,7 @@ lead: Una frase que se ve en la portada.
 kind: decision                  # decision | pregunta | reflexion
 topic: taller                   # cuaderno | taller | fabricar | ia | circulari | dia
 project: sistema-gestion        # opcional: key del proyecto
+step: 3                         # opcional: paso dentro del proyecto (si no, va por número)
 idea: La idea en una frase.     # opcional
 draft: true                     # true = no se publica
 ---
@@ -32,6 +33,13 @@ draft: true                     # true = no se publica
 Las notas con `draft: true` se ven en local pero no salen en la web publicada. Para publicarlas, cambia a `draft: false`.
 
 Un proyecto solo aparece en la web cuando tiene al menos una nota publicada.
+
+## Cómo se ordena la web
+
+- La portada enseña solo las 6 últimas notas y enlaza a `/notas/` (`/ca/notes/`), donde están todas: por proyecto y por tema.
+- Cada tema tiene su página: `/temas/<tema>/` (`/ca/temes/<tema>/`).
+- Los proyectos se leen en orden, como una historia: "Paso 1, 2, 3…". El orden lo da `step` y, si no lo hay, el número de nota. Cada nota de un proyecto enlaza al paso anterior y al siguiente.
+- En la cabecera de un proyecto se puede añadir `now: Texto` para decir en qué estamos ahora; sale arriba en la página del proyecto.
 
 ## Trabajar en local
 

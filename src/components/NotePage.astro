@@ -2,8 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ReplyForm from './ReplyForm.astro';
-import { site, ui, notePath, projectPath, homePath, type Lang } from '../lib/site';
-import { getNotes, getProjects, slugOf, type Note } from '../lib/content';
+import { site, ui, notePath, projectPath, homePath, topicPath, type Lang } from '../lib/site';
+import { getNotes, getProjects, getProjectNotes, slugOf, type Note } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -22,8 +22,14 @@ const project = note.data.project
   ? (await getProjects(lang)).find((p) => p.data.key === note.data.project)
   : undefined;
 
-// Otras notas: primero las del mismo tema, luego el resto.
-const others = (await getNotes(lang)).filter((n) => n.id !== note.id);
+// Pasos del proyecto: dónde está esta nota y cuáles van antes y después.
+const steps = project ? await getProjectNotes(lang, project.data.key) : [];
+const stepIndex = steps.findIndex((n) => n.id === note.id);
+const prev = stepIndex > 0 ? steps[stepIndex - 1] : undefined;
+const next = stepIndex >= 0 && stepIndex < steps.length - 1 ? steps[stepIndex + 1] : undefined;
+
+// Otras notas: primero las del mismo tema, luego el resto (sin repetir los pasos de al lado).
+const others = (await getNotes(lang)).filter((n) => n.id !== note.id && n.id !== prev?.id && n.id !== next?.id);
 const related = [
   ...others.filter((n) => n.data.topic === note.data.topic),
   ...others.filter((n) => n.data.topic !== note.data.topic),
@@ -37,7 +43,7 @@ const related = [
       <span>·</span>
       <span>{t.kind[note.data.kind]}</span>
       <span>·</span>
-      <span>{t.topic[note.data.topic]}</span>
+      <a href={topicPath(lang, note.data.topic)}>{t.topic[note.data.topic]}</a>
       {note.data.draft && <b>· {t.draft}</b>}
     </p>
     <h1>{note.data.title}</h1>
@@ -51,6 +57,7 @@ const related = [
             <div>
               <h2>{t.partOf}</h2>
               <a class="strong" href={projectPath(lang, slugOf(project))}>{project.data.title}</a>
+              {stepIndex >= 0 && <p>{t.stepOf(stepIndex + 1, steps.length)}</p>}
             </div>
           )
         }
@@ -94,6 +101,24 @@ const related = [
                 </blockquote>
               ))}
             </section>
+          )
+        }
+        {
+          (prev || next) && (
+            <nav class="steps">
+              {prev ? (
+                <a class="prev" href={notePath(lang, slugOf(prev))}>
+                  <span>← {t.prevStep}</span>
+                  {prev.data.title}
+                </a>
+              ) : <span />}
+              {next && (
+                <a class="next" href={notePath(lang, slugOf(next))}>
+                  <span>{t.nextStep} →</span>
+                  {next.data.title}
+                </a>
+              )}
+            </nav>
           )
         }
         {note.data.linkedin && <p class="on-linkedin"><a href={note.data.linkedin} rel="noopener">{t.onLinkedin} →</a></p>}

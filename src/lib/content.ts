@@ -33,3 +33,10 @@ export async function getVisibleProjects(lang: Lang) {
     }))
     .filter((p) => p.notes.length > 0);
 }
+
+// Notas de un proyecto en orden de lectura: por paso (step) y, si no hay, por número.
+export async function getProjectNotes(lang: Lang, key: string): Promise<Note[]> {
+  const notes = (await getNotes(lang)).filter((n) => n.data.project === key);
+  const order = (n: Note) => n.data.step ?? Number(n.data.num) + 1000;
+  return notes.sort((a, b) => order(a) - order(b) || a.data.num.localeCompare(b.data.num));
+}

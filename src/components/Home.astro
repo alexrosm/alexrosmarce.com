@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Rings from './Rings.astro';
 import NoteList from './NoteList.astro';
-import { ui, homePath, projectPath, type Lang } from '../lib/site';
+import { ui, homePath, projectPath, notesPath, type Lang } from '../lib/site';
 import { getNotes, getVisibleProjects, slugOf } from '../lib/content';
 
 interface Props {
@@ -11,6 +11,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const notes = await getNotes(lang);
+// En portada, solo las últimas; el resto, en la página de todas las notas.
+const LATEST = 6;
+const latest = notes.slice(0, LATEST);
 const projects = await getVisibleProjects(lang);
 const other: Lang = lang === 'es' ? 'ca' : 'es';
 ---
@@ -28,11 +31,12 @@ const other: Lang = lang === 'es' ? 'ca' : 'es';
   <section class="band" id="notas">
     <div class="split wrap">
       <div class="label">
-        <h2>{t.notes}</h2>
+        <h2>{t.latest}</h2>
         <p>{t.notesFoot}</p>
       </div>
       <div class="body">
-        <NoteList lang={lang} notes={notes} />
+        <NoteList lang={lang} notes={latest} />
+        <p class="see-all"><a href={notesPath(lang)}>{t.seeAll(notes.length)}</a></p>
       </div>
     </div>
   </section>

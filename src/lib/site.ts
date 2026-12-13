@@ -72,6 +72,21 @@ export const ui = {
     },
     state: { 'en-marcha': 'En marcha', cerrado: 'Cerrado' },
     noteCount: (n: number) => (n === 1 ? '1 nota' : `${n} notas`),
+    latest: 'Lo último',
+    allNotes: 'Todas las notas',
+    seeAll: (n: number) => `Ver las ${n} notas →`,
+    byProject: 'Por proyecto',
+    byTopic: 'Por tema',
+    looseNotes: 'Fuera de los proyectos',
+    indexFoot: 'Los proyectos se leen en orden, como una historia: cada paso parte del anterior.',
+    topicLabel: 'Tema',
+    otherTopics: 'Otros temas',
+    step: (n: number) => `Paso ${n}`,
+    stepOf: (n: number, total: number) => `Paso ${n} de ${total}`,
+    prevStep: 'Paso anterior',
+    nextStep: 'Paso siguiente',
+    readInOrder: 'Se lee en orden: cada paso parte del anterior.',
+    now: 'Ahora',
   },
   ca: {
     brand: 'Quadern de taller',
@@ -133,6 +148,21 @@ export const ui = {
     },
     state: { 'en-marcha': 'En marxa', cerrado: 'Tancat' },
     noteCount: (n: number) => (n === 1 ? '1 nota' : `${n} notes`),
+    latest: 'El més recent',
+    allNotes: 'Totes les notes',
+    seeAll: (n: number) => `Veure les ${n} notes →`,
+    byProject: 'Per projecte',
+    byTopic: 'Per tema',
+    looseNotes: 'Fora dels projectes',
+    indexFoot: 'Els projectes es llegeixen en ordre, com una història: cada pas parteix de l’anterior.',
+    topicLabel: 'Tema',
+    otherTopics: 'Altres temes',
+    step: (n: number) => `Pas ${n}`,
+    stepOf: (n: number, total: number) => `Pas ${n} de ${total}`,
+    prevStep: 'Pas anterior',
+    nextStep: 'Pas següent',
+    readInOrder: 'Es llegeix en ordre: cada pas parteix de l’anterior.',
+    now: 'Ara',
   },
 };
 
@@ -141,5 +171,9 @@ export const notePath = (lang: Lang, slug: string) =>
   lang === 'es' ? `/notas/${slug}/` : `/ca/notes/${slug}/`;
 export const projectPath = (lang: Lang, slug: string) =>
   lang === 'es' ? `/proyectos/${slug}/` : `/ca/projectes/${slug}/`;
+export const notesPath = (lang: Lang) => (lang === 'es' ? '/notas/' : '/ca/notes/');
+export const topicPath = (lang: Lang, topic: string) =>
+  lang === 'es' ? `/temas/${topic}/` : `/ca/temes/${topic}/`;
+export const topics = ['taller', 'fabricar', 'dia', 'ia', 'circulari', 'cuaderno'] as const;
 export const howPath = (lang: Lang) => (lang === 'es' ? '/como-se-hace/' : '/ca/com-es-fa/');
 export const privacyPath = (lang: Lang) => (lang === 'es' ? '/privacidad/' : '/ca/privacitat/');

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import NoteList from './NoteList.astro';
+import { ui, topicPath, topics, type Lang } from '../lib/site';
+import { getNotes } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  topic: (typeof topics)[number];
+}
+const { lang, topic } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'ca' : 'es';
+const all = await getNotes(lang);
+const notes = all.filter((n) => n.data.topic === topic);
+const otherTopics = topics.filter((x) => x !== topic && all.some((n) => n.data.topic === x));
+---
+
+<Base lang={lang} title={t.topic[topic]} altPath={topicPath(other, topic)}>
+  <header class="page-head wrap">
+    <p class="meta">
+      <b>{t.topicLabel}</b>
+      <span>·</span>
+      <span>{t.noteCount(notes.length)}</span>
+    </p>
+    <h1>{t.topic[topic]}</h1>
+  </header>
+
+  <section class="band">
+    <div class="split wrap">
+      <div class="label">
+        {
+          otherTopics.length > 0 && (
+            <>
+              <h2>{t.otherTopics}</h2>
+              {otherTopics.map((x) => <a class="topic-link" href={topicPath(lang, x)}>{t.topic[x]}</a>)}
+            </>
+          )
+        }
+      </div>
+      <div class="body">
+        <NoteList lang={lang} notes={notes} />
+      </div>
+    </div>
+  </section>
+</Base>

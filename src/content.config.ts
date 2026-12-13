@@ -13,6 +13,8 @@ const notas = defineCollection({
     kind: z.enum(['decision', 'pregunta', 'reflexion']),
     topic: z.enum(['cuaderno', 'taller', 'fabricar', 'ia', 'circulari', 'dia']),
     project: z.string().optional(),
+    // Orden dentro del proyecto (paso 1, 2, 3…). Si no hay, se ordena por número de nota.
+    step: z.number().int().positive().optional(),
     idea: z.string().optional(),
     // Enlace a la publicación de LinkedIn de esta nota, si la hay.
     linkedin: z.string().url().optional(),
@@ -31,6 +33,8 @@ const proyectos = defineCollection({
     title: z.string(),
     text: z.string(),
     state: z.enum(['en-marcha', 'cerrado']),
+    // Opcional: en qué estamos ahora (se ve arriba en la página del proyecto).
+    now: z.string().optional(),
   }),
 });
 
