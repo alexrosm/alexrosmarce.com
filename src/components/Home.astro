@@ -49,7 +49,7 @@ const other: Lang = lang === 'es' ? 'ca' : 'es';
             <span class="label">{t.stateLong[project.data.state]}</span>
             <span class="body">
               <span class="title">{project.data.title}</span>
-              <span class="count">{t.noteCount(own.length)} →</span>
+              <span class="count">{t.noteCount(own.length)}{own.some((n) => n.data.estado === 'en-curso') && ` · ${t.inProgressCount(own.filter((n) => n.data.estado === 'en-curso').length)}`} →</span>
             </span>
           </a>
         </section>

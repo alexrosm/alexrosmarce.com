@@ -86,6 +86,12 @@ export const ui = {
     nextStep: 'Nota siguiente del proyecto',
     readInOrder: 'En orden, de la primera a la última: se pueden leer como una historia.',
     now: 'Ahora',
+    inProgress: 'En curso',
+    whereWeAre: 'Dónde estamos',
+    whereFoot: 'Se actualiza solo con cada nota que publico.',
+    workingOn: 'En curso ahora',
+    done: 'Hecho',
+    inProgressCount: (n: number) => (n === 1 ? '1 en curso' : `${n} en curso`),
   },
   ca: {
     brand: 'Quadern de taller',
@@ -161,6 +167,12 @@ export const ui = {
     nextStep: 'Nota següent del projecte',
     readInOrder: 'En ordre, de la primera a l’última: es poden llegir com una història.',
     now: 'Ara',
+    inProgress: 'En curs',
+    whereWeAre: 'On som',
+    whereFoot: 'S’actualitza sol amb cada nota que publico.',
+    workingOn: 'En curs ara',
+    done: 'Fet',
+    inProgressCount: (n: number) => (n === 1 ? '1 en curs' : `${n} en curs`),
   },
 };
 

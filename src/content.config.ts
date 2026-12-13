@@ -15,6 +15,8 @@ const notas = defineCollection({
     project: z.string().optional(),
     // Orden dentro del proyecto (paso 1, 2, 3…). Si no hay, se ordena por número de nota.
     step: z.number().int().positive().optional(),
+    // en-curso: trabajo que todavía estamos haciendo; la nota se va completando. hecho: terminado.
+    estado: z.enum(['en-curso', 'hecho']).default('hecho'),
     idea: z.string().optional(),
     // Enlace a la publicación de LinkedIn de esta nota, si la hay.
     linkedin: z.string().url().optional(),

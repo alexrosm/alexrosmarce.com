@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NoteList from './NoteList.astro';
-import { ui, projectPath, homePath, type Lang } from '../lib/site';
+import { ui, projectPath, homePath, notePath, type Lang } from '../lib/site';
 import { getProjects, getProjectNotes, slugOf, type Project } from '../lib/content';
 
 interface Props {
@@ -17,6 +17,9 @@ const { Content } = await render(project);
 const twin = (await getProjects(other)).find((p) => p.data.key === project.data.key);
 const altPath = twin ? projectPath(other, slugOf(twin)) : homePath(other);
 const notes = await getProjectNotes(lang, project.data.key);
+// "Dónde estamos": se calcula con las notas publicadas, así se actualiza solo.
+const working = notes.filter((n) => n.data.estado === 'en-curso');
+const done = notes.filter((n) => n.data.estado !== 'en-curso');
 ---
 
 <Base lang={lang} title={project.data.title} description={project.data.text} altPath={altPath}>
@@ -25,6 +28,7 @@ const notes = await getProjectNotes(lang, project.data.key);
       <b>{t.stateLong[project.data.state]}</b>
       <span>·</span>
       <span>{t.noteCount(notes.length)}</span>
+      {working.length > 0 && <span>· {t.inProgressCount(working.length)}</span>}
     </p>
     <h1>{project.data.title}</h1>
     {project.data.now && <p class="now"><b>{t.now}</b> {project.data.now}</p>}
@@ -38,6 +42,33 @@ const notes = await getProjectNotes(lang, project.data.key);
       </article>
     </div>
   </div>
+
+  {
+    notes.length > 0 && (
+      <section class="band">
+        <div class="split wrap">
+          <div class="label">
+            <h2>{t.whereWeAre}</h2>
+            <p>{t.whereFoot}</p>
+          </div>
+          <div class="body status">
+            {working.length > 0 && (
+              <div>
+                <h3>{t.workingOn}</h3>
+                <ul>{working.map((n) => <li><a href={notePath(lang, slugOf(n))}>{n.data.title}</a></li>)}</ul>
+              </div>
+            )}
+            {done.length > 0 && (
+              <div>
+                <h3>{t.done}</h3>
+                <ul>{done.map((n) => <li><a href={notePath(lang, slugOf(n))}>{n.data.title}</a></li>)}</ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="band">
     <div class="split wrap">

@@ -40,6 +40,7 @@ const related = [
   <header class="page-head wrap">
     <p class="meta">
       <b>{note.data.num}</b>
+      {note.data.estado === 'en-curso' && <span class="badge">{t.inProgress}</span>}
       <span>·</span>
       <span>{t.kind[note.data.kind]}</span>
       <span>·</span>

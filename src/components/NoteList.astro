@@ -19,6 +19,7 @@ const t = ui[lang];
           <span class="main">
             <span class="title">{n.data.title}</span>
             <span class="lead">{n.data.lead}</span>
+            {n.data.estado === 'en-curso' && <span class="badge">{t.inProgress}</span>}
             {n.data.draft && <span class="draft">{t.draft}</span>}
           </span>
           <span class="meta">

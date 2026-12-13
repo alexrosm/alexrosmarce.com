@@ -25,6 +25,7 @@ kind: decision                  # decision | pregunta | reflexion
 topic: taller                   # cuaderno | taller | fabricar | ia | circulari | dia
 project: sistema-gestion        # opcional: key del proyecto
 step: 3                         # opcional: orden dentro del proyecto (si no, va por número)
+estado: en-curso                # opcional: en-curso | hecho (por defecto, hecho)
 idea: La idea en una frase.     # opcional
 draft: true                     # true = no se publica
 ---
@@ -39,6 +40,8 @@ Un proyecto solo aparece en la web cuando tiene al menos una nota publicada.
 - La portada enseña solo las 6 últimas notas y enlaza a `/notas/` (`/ca/notes/`), donde están todas: por proyecto y por tema.
 - Cada tema tiene su página: `/temas/<tema>/` (`/ca/temes/<tema>/`).
 - Las notas de un proyecto van en orden, para leerse como una historia. El orden lo da `step` y, si no lo hay, el número de nota. Cada nota de un proyecto enlaza a la nota anterior y a la siguiente del proyecto.
+- Las notas `estado: en-curso` son trabajo que aún estamos haciendo: llevan la etiqueta "En curso" y se van completando (qué hemos hecho, qué ha fallado, qué hemos cambiado y qué hemos decidido). Cuando se termina, se cambia a `hecho`.
+- La página de cada proyecto tiene un bloque "Dónde estamos" que se calcula solo con las notas publicadas: lo que está en curso y lo que ya está hecho.
 - En la cabecera de un proyecto se puede añadir `now: Texto` para decir en qué estamos ahora; sale arriba en la página del proyecto.
 
 ## Trabajar en local
